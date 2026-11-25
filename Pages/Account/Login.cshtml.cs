@@ -6,35 +6,40 @@ using aspnetWebApp.Models;
 
 namespace aspnetWebApp.Pages.Account;
 
-public class LoginModel : PageModel {
+public class LoginModel : PageModel
+{
     private readonly SignInManager<ApplicationUser> _signInManager;
-    public LoginModel(SignInManager<ApplicationUser> signInManager) {
+    public LoginModel(
+        SignInManager<ApplicationUser> signInManager)
+    {
         _signInManager = signInManager;
     }
     [BindProperty]
-    public LoginInput Input {get;set;} = new();
-    public class LoginInput {
+    public LoginInput Input { get; set; } = new();
+    public class LoginInput
+    {
         [Required]
         [EmailAddress]
-        public string Email {get;set;} = "";
+        public string Email { get; set; } = "";
         [Required]
-        public string Password {get;set;} = "";
+        public string Password { get; set; } = "";
     }
-
-    public void OnGet() {}
-
-    public async Task<IActionResult> OnPostAsync() {
-        if(!ModelState.IsValid) 
+    public void OnGet()
+    {
+    }
+    public async Task<IActionResult> OnPostAsync()
+    {
+        if (!ModelState.IsValid)
             return Page();
-        var result = await _signInManager.PasswordSignInAsync (
+        var result = await _signInManager.PasswordSignInAsync(
             Input.Email,
             Input.Password,
             isPersistent: false,
             lockoutOnFailure: false
         );
-        if(result.Succeeded)
+        if (result.Succeeded)
             return RedirectToPage("/Index");
-        ModelState.AddModelError("", "Неверная почта или пароль");
-        return Page();
+        ModelState.AddModelError("", "Неверный email или пароль");
+        return Page();   
     }
 }

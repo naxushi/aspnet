@@ -10,7 +10,6 @@ public class RegisterModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly SignInManager<ApplicationUser> _signInManager;
-
     public RegisterModel(
         UserManager<ApplicationUser> userManager,
         SignInManager<ApplicationUser> signInManager)
@@ -18,6 +17,7 @@ public class RegisterModel : PageModel
         _userManager = userManager;
         _signInManager = signInManager;
     }
+    
     [BindProperty]
     public RegisterInput Input { get; set; } = new();
     public class RegisterInput
@@ -32,8 +32,10 @@ public class RegisterModel : PageModel
         [Compare(nameof(Password), ErrorMessage = "Пароли не совпадают")]
         public string ConfirmPassword { get; set; } = "";
     }
+
     public void OnGet()
     {
+
     }
     public async Task<IActionResult> OnPostAsync()
     {

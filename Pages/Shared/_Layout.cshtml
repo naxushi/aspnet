@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+﻿﻿﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -18,23 +18,36 @@
             <a class="site-logo" asp-page="/Index">
                 College<span>Job</span>
             </a>
-            <nav class="site-nav">
-                <a asp-page="/Index">Главная</a>
-                <a asp-page="/Resumes">Каталог резюме</a>
-                <a asp-page="/CreateResume">Создать резюме</a>
-                <a asp-page="/About">О проекте</a>
-                
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <a class="nav-link btn btn-link" asp-page="/MyResumes">Мои резюме</a>
-                    <a class="nav-link btn btn-link" asp-page="/Account/Logout">Выйти</a>
-                }
-                else
-                {
-                    <a class="nav-link" asp-page="/Account/Login">Войти</a>
-                    <a class="nav-link" asp-page="/Account/Register">Регистрация</a>
-                }
-            </nav>
+<nav class="site-nav">
+    <a asp-page="/Index">Главная</a>
+    <a asp-page="/Resumes">Каталог резюме</a>
+    <a asp-page="/CreateResume">Создать резюме</a>
+    <a asp-page="/About">О проекте</a>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-page="/MyResumes">Мои резюме</a>
+        
+        <div class="user-menu">
+            <button class="avatar-btn" id="avatarBtn" type="button">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="8" r="4" stroke="#fff" stroke-width="2"/>
+                    <path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <div class="dropdown-menu" id="dropdownMenu">
+                <a asp-page="/Profile">Мой профиль</a>
+                <a asp-page="/Account/Settings">Настройки</a>
+                <a asp-page="/Account/Logout">Выйти</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <a asp-page="/Account/Login">Войти</a>
+        <a asp-page="/Account/Register">Регистрация</a>
+    }
+</nav>
         </div>
     </header>
 
@@ -58,6 +71,26 @@
     <script src="~/js/site.js" asp-append-version="true"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
-</body>
 
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const avatarBtn = document.getElementById('avatarBtn');
+        const dropdownMenu = document.getElementById('dropdownMenu');
+
+        if (avatarBtn && dropdownMenu) {
+            avatarBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle('show');
+            });
+
+            document.addEventListener('click', function(e) {
+                if (!dropdownMenu.contains(e.target) && e.target !== avatarBtn) {
+                    dropdownMenu.classList.remove('show');
+                }
+            });
+        }
+    });
+</script>
+
+</body>
 </html>
